@@ -1,0 +1,9 @@
+// Runs before every test file (see `test.setupFiles` in vite.config.ts).
+import '@testing-library/jest-dom/vitest' // adds matchers like toBeInTheDocument()
+import { cleanup } from '@testing-library/react'
+import { afterEach } from 'vitest'
+
+// Unmount rendered components between tests so they don't leak into each other.
+afterEach(() => {
+  cleanup()
+})
